@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: module_2_5
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/file_storage
+    username: postgres
+    password: postgres
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/file_storage
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+
+jwt:
+  password:
+    encoder:
+      secret: "8f7a9b2c4d6e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b2c4d6e8f0a2c4d6e8f0a2c4d6e8f0"
+      iterations: 64
+      key-length: 256
+  secret: "8f7a9b2c4d6e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b2c4d6e8f0a2c4d6e8f0a2c4d6e8f0"
+  expiration: 3600
+  issuer: module_2_5
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.web.reactive: DEBUG
+    org.springframework.web.reactive.function: DEBUG
+    reactor.netty: DEBUG
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    try-it-out-enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+    doc-expansion: none
+  api-docs:
+    path: /api-docs
+    enabled: true
+
+app:
+  s3:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: bucket
+    folder: uploads
